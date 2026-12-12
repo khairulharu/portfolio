@@ -175,6 +175,19 @@
   .ledger-foot{padding:20px 0 0; font-size:15px; color:var(--muted)}
   .ledger-foot a{text-decoration:underline; text-underline-offset:3px}
 
+  /* Featured work: same ledger, with the product on the left. */
+  .entry-card{grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:32px}
+  .entry-shot{border:1px solid var(--line); background:var(--pale); overflow:hidden}
+  .entry-card .entry-shot{aspect-ratio:16/10}
+  .entry-card .entry-shot img{display:block; width:100%; height:100%; object-fit:cover}
+  .entry-card-tall{align-items:center}
+  .entry-card-tall .entry-shot{aspect-ratio:auto; display:flex; align-items:center; justify-content:center}
+  .entry-card-tall .entry-shot img{
+    display:block; width:auto; max-width:100%; height:auto; max-height:480px; object-fit:contain;
+  }
+  .entry-main{display:flex; flex-direction:column}
+  .entry-links{display:flex; gap:18px; align-items:baseline; flex-wrap:wrap; margin-top:14px}
+
   /* Latest on GitHub: loaded live, same ledger shape as selected work */
   .latest-status{font-size:15px; color:var(--muted); margin:0 0 8px}
   .latest-list{border-top:2px solid var(--blue)}
@@ -265,6 +278,8 @@
     .route + .route{padding-left:0}
     .principles{grid-template-columns:1fr; gap:28px}
     .entry{grid-template-columns:1fr; gap:10px}
+    .entry-card{grid-template-columns:1fr; gap:16px}
+    .entry-card-tall .entry-shot img{max-height:420px}
     .latest-entry{grid-template-columns:1fr; gap:10px}
     .job{grid-template-columns:1fr; gap:6px}
     .education{grid-template-columns:1fr; gap:10px}
@@ -339,30 +354,63 @@
       <div class="section-intro"><p>Newest first. Every repository link goes to the code as it stands on GitHub. Client work without a public repository is marked as such.</p></div>
       <div class="ledger">
 
-        <article class="entry">
-          <div class="entry-meta"><strong>2026</strong>Go, Redis, PostgreSQL, Svelte</div>
-          <div>
-            <h3>SOS Alert backend</h3>
-            <p>A realtime SOS feature that notifies users within 1 km of an alert, shows the reporter location, and records triggered alerts for audit.</p>
-            <ul>
-              <li>Redis geospatial storage with GEOSEARCH for nearby users, replacing a Haversine check in the use case.</li>
-              <li>Filtering for inactive users, with alert records kept in the database only when an alert is triggered.</li>
-            </ul>
+        <article class="entry entry-card">
+          <div class="entry-shot">
+            <img src="assets/kosthub.webp" width="1200" height="750" loading="lazy"
+                 alt="KostHub dashboard: rent received this month against the target, six months of recorded payments, occupancy, and the tenants still short on this month's rent">
           </div>
-          <div><a class="entry-link" href="https://github.com/khairulharu/sos-allert-be" target="_blank" rel="noopener">View repo</a></div>
+          <div class="entry-main">
+            <div class="entry-meta"><strong>2026</strong>Go 1.27, React 19, PostgreSQL, Inertia</div>
+            <h3>KostHub</h3>
+            <p>A multi-tenant manager for kost (rental housing). One installation serves many owners: each owner sees only their own properties, rooms, tenants, and bills.</p>
+            <ul>
+              <li>Every query is scoped per property through a single scope package, so another owner's data returns 404 rather than a filtered list.</li>
+              <li>Monthly rent targets and arrears are derived from active tenants and recorded payments, so there is no manual invoice status to get wrong.</li>
+            </ul>
+            <div class="entry-links">
+              <span class="no-link">Private repo, walkthrough on request</span>
+            </div>
+          </div>
         </article>
 
-        <article class="entry">
-          <div class="entry-meta"><strong>2026</strong>Go, PostgreSQL, Docker</div>
-          <div>
-            <h3>Stockflow test</h3>
-            <p>A Go backend for products, stock movements, and sales orders, run locally with Docker Compose and PostgreSQL.</p>
-            <ul>
-              <li>Database migrations with golang-migrate, plus seed data for products.</li>
-              <li>Product search using the latest movement time from stock movements.</li>
-            </ul>
+        <article class="entry entry-card">
+          <div class="entry-shot">
+            <img src="assets/poscaffe.webp" width="1200" height="750" loading="lazy"
+                 alt="POSCaffe cashier screen: the menu grid on the left, and an order of three items with its running total on the right">
           </div>
-          <div><a class="entry-link" href="https://github.com/khairulharu/stockflow-test" target="_blank" rel="noopener">View repo</a></div>
+          <div class="entry-main">
+            <div class="entry-meta"><strong>2026</strong>Next.js, TypeScript, Prisma, Supabase</div>
+            <h3>POSCaffe</h3>
+            <p>A cashier POS for a café: counter orders and payments, shifts with cash reconciliation, barista commission, and reports for the manager.</p>
+            <ul>
+              <li>Two roles in one codebase: baristas sell and close their own shifts, while managers get reports, menu, commissions, users, and voids.</li>
+              <li>Shift close reconciles counted cash against recorded sales, and the shift's commission is computed from what was actually sold.</li>
+            </ul>
+            <div class="entry-links">
+              <a class="entry-link" href="https://pos.allert.my.id/" target="_blank" rel="noopener">Live</a>
+              <span class="no-link">Private repo, walkthrough on request</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry entry-card entry-card-tall">
+          <div class="entry-shot">
+            <img src="assets/sos-alert.webp" width="780" height="1688" loading="lazy"
+                 alt="SOS Alert phone screen: a map of Kuta with the 1 km alert radius, three nearby responders, and the hold-to-send SOS button">
+          </div>
+          <div class="entry-main">
+            <div class="entry-meta"><strong>2026</strong>Go, Redis, PostgreSQL, Svelte</div>
+            <h3>SOS Alert</h3>
+            <p>A realtime SOS feature: holding the button notifies everyone within 1 km, shows the reporter's location, and records the alert for audit.</p>
+            <ul>
+              <li>Redis geospatial storage with GEOSEARCH for nearby users, replacing a Haversine check in the use case.</li>
+              <li>A Svelte frontend on the same API, with the alert screen, countdown, and responder map shown here.</li>
+            </ul>
+            <div class="entry-links">
+              <a class="entry-link" href="https://sos.allert.my.id/" target="_blank" rel="noopener">Live</a>
+              <a class="entry-link" href="https://github.com/khairulharu/sos-allert-be" target="_blank" rel="noopener">View repo</a>
+            </div>
+          </div>
         </article>
 
         <article class="entry">
@@ -389,19 +437,6 @@
             </ul>
           </div>
           <div><a class="entry-link" href="https://github.com/khairulharu/ewallet" target="_blank" rel="noopener">View repo</a></div>
-        </article>
-
-        <article class="entry">
-          <div class="entry-meta"><strong>2024</strong>Go, Testify</div>
-          <div>
-            <h3>Shipping provider, TokoBapak</h3>
-            <p>A shipping-provider feature that calculates cost from weight and distance, built with dependency injection and unit tests.</p>
-            <ul>
-              <li>Geospatial distance calculation with the Haversine formula.</li>
-              <li>Unit tests for every developed feature, written with Testify.</li>
-            </ul>
-          </div>
-          <div><a class="entry-link" href="https://github.com/khairulharu/mock-shipping-provider" target="_blank" rel="noopener">View repo</a></div>
         </article>
 
       </div>
