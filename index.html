@@ -797,8 +797,11 @@
       if (!res.ok) { throw new Error("GitHub list request failed"); }
       return res.json();
     }).then(function (repos) {
+      /* Repositories already shown as selected work above stay out of this
+         list, so the same project never appears twice on the page. */
+      var featured = { "sos-allert-be": true, "sos-allert-fe": true };
       var fresh = (repos || []).filter(function (repo) {
-        return !repo.fork && !repo.archived && repo.name !== "portfolio";
+        return !repo.fork && !repo.archived && repo.name !== "portfolio" && !featured[repo.name];
       }).sort(function (a, b) {
         /* Sort here, by last push, instead of trusting the order the
            list arrives in. Rendering waits for every README fetch, so
