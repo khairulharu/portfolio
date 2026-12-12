@@ -181,9 +181,9 @@
   .entry-card .entry-shot{aspect-ratio:16/10}
   .entry-card .entry-shot img{display:block; width:100%; height:100%; object-fit:cover}
   .entry-card-tall{align-items:center}
-  .entry-card-tall .entry-shot{aspect-ratio:auto; display:flex; align-items:center; justify-content:center}
+  .entry-card-tall .entry-shot{aspect-ratio:auto; display:flex; align-items:center; justify-content:center; height:480px}
   .entry-card-tall .entry-shot img{
-    display:block; width:auto; max-width:100%; height:auto; max-height:480px; object-fit:contain;
+    display:block; width:auto; max-width:100%; height:100%; max-height:none; object-fit:contain;
   }
   .entry-main{display:flex; flex-direction:column}
   .entry-links{display:flex; gap:18px; align-items:baseline; flex-wrap:wrap; margin-top:14px}
@@ -279,7 +279,7 @@
     .principles{grid-template-columns:1fr; gap:28px}
     .entry{grid-template-columns:1fr; gap:10px}
     .entry-card{grid-template-columns:1fr; gap:16px}
-    .entry-card-tall .entry-shot img{max-height:420px}
+    .entry-card-tall .entry-shot{height:420px}
     .latest-entry{grid-template-columns:1fr; gap:10px}
     .job{grid-template-columns:1fr; gap:6px}
     .education{grid-template-columns:1fr; gap:10px}

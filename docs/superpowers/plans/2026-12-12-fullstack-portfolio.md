@@ -170,13 +170,13 @@ SOS card uses `class="entry entry-card entry-card-tall"` and `width="780" height
 .entry-shot img{display:block; width:100%; height:auto}
 .entry-card .entry-shot{aspect-ratio:16/10}
 .entry-card .entry-shot img{height:100%; object-fit:cover}
-.entry-card-tall .entry-shot{aspect-ratio:auto; display:flex; align-items:flex-start; justify-content:center}
-.entry-card-tall .entry-shot img{height:auto; object-fit:contain; max-height:520px; width:auto; max-width:100%}
+.entry-card-tall .entry-shot{aspect-ratio:auto; display:flex; align-items:center; justify-content:center; height:480px}
+.entry-card-tall .entry-shot img{height:100%; object-fit:contain; max-height:none; width:auto; max-width:100%}
 .entry-main{display:flex; flex-direction:column; gap:0}
 .entry-links{display:flex; gap:18px; align-items:baseline; flex-wrap:wrap; margin-top:14px}
 @media (max-width: 860px){
   .entry-card{grid-template-columns:1fr; gap:16px}
-  .entry-card-tall .entry-shot img{max-height:420px}
+  .entry-card-tall .entry-shot{height:420px}
 }
 ```
 
