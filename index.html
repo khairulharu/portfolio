@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Khairul Aswad — Backend Developer in Go</title>
-<meta name="description" content="Khairul Aswad builds Go backends with PostgreSQL, Redis, and Docker. Selected work, experience, and contact. Based in Bali, Indonesia.">
+<title>Khairul Aswad — Full-stack developer, Go and React</title>
+<meta name="description" content="Khairul Aswad builds products end to end: Go and PostgreSQL on the server, React and Next.js in the browser. Selected work, experience, and contact. Based in Bali, Indonesia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Inter:wght@400;600;700&family=Oswald:wght@300;500;600;700&display=swap" rel="stylesheet">
@@ -309,10 +309,10 @@
 
 <main id="top">
   <div class="hero wrap">
-    <p class="eyebrow">Backend developer in Go, Bali, Indonesia</p>
-    <h1>Go backends, built to be read, tested, and run.</h1>
-    <p class="lede">I am Khairul Aswad, a backend developer working in Go. I came from networks into software, and I build the parts users never see: APIs, data models, and the tests that prove they hold up. Based in Bali, Indonesia, and open to relocating for the right backend role.</p>
-    <p class="lede">Currently building in Go, PostgreSQL, Redis, and Docker. The work below is linked to its repository wherever one exists.</p>
+    <p class="eyebrow">Full-stack developer — Go backend, React frontend — Bali, Indonesia</p>
+    <h1>Whole products, not just endpoints.</h1>
+    <p class="lede">I am Khairul Aswad, a full-stack developer. I build the parts that hold a product together — the data model, the API, and the screen people actually use — and I ship them. KostHub, POSCaffe, and SOS Alert below are running software, not sketches.</p>
+    <p class="lede">Go and PostgreSQL on the server, React, Next.js, and Inertia in the browser. Code is linked wherever a repository is public; where it is not, the work is shown as it runs.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="mailto:khairulaswad719@gmail.com">Email Khai</a>
       <a class="btn btn-ghost" href="https://github.com/khairulharu" target="_blank" rel="noopener">Open GitHub</a>
@@ -321,9 +321,9 @@
 
   <div class="wrap">
     <div class="routes" aria-label="Entries from current work">
+      <div class="route"><code>scope per kost</code><span>kosthub, Go and React 19</span></div>
+      <div class="route"><code>prisma migrate deploy</code><span>poscaffe, Next.js and Supabase</span></div>
       <div class="route"><code>GEOSEARCH radius 1 km</code><span>sos-allert-be, Redis geospatial</span></div>
-      <div class="route"><code>POST /topup/initialize</code><span>ewallet, Go and Fiber</span></div>
-      <div class="route"><code>migrate up, then seed</code><span>stockflow-test, PostgreSQL</span></div>
     </div>
   </div>
 
@@ -334,15 +334,15 @@
       <div class="principles">
         <div class="principle">
           <h3>Start from the data model</h3>
-          <p>In the SOS alert backend, a user location is stored once, as a Redis geospatial entry, and the database is only hit when an alert is actually triggered. The shape of the data decides what the rest of the system has to do.</p>
+          <p>In KostHub the shape of the product is a hierarchy: owner, kost, room, tenant, bill. One package decides which kost a query may touch, so a wrong id returns 404 instead of another owner's rooms. The data model came first; the screens followed it.</p>
         </div>
         <div class="principle">
           <h3>Test the hard part first</h3>
-          <p>Distance, expiry, and filtering are where the SOS feature can quietly go wrong, so the repository and use case tests come before the notification gateway. The gateway starts as a stub that logs its recipients, and the real provider comes later.</p>
+          <p>Distance, expiry, and filtering are where an SOS feature goes quietly wrong, so those tests exist before the notification gateway does. The gateway starts as a stub that logs its recipients, and the real provider comes later.</p>
         </div>
         <div class="principle">
           <h3>Keep the surface small</h3>
-          <p>The e-wallet API is split into clean-architecture layers so a top-up, a transfer, and an email notification can each change without pulling the others apart. Small surfaces are easier to review, and easier to trust.</p>
+          <p>POSCaffe has two roles and one codebase. A barista sells and closes their own shift; a manager sees reports, menu, commissions, and voids, and never sees the barista screen. One boundary, enforced in routing, keeps the rest simple.</p>
         </div>
       </div>
     </div>
@@ -351,7 +351,7 @@
   <section id="work" aria-labelledby="work-heading">
     <div class="wrap">
       <h2 id="work-heading">Selected work</h2>
-      <div class="section-intro"><p>Newest first. Every repository link goes to the code as it stands on GitHub. Client work without a public repository is marked as such.</p></div>
+      <div class="section-intro"><p>Newest first. Three of these run in the browser, and their screenshots are the software itself. Where a repository is private, the work is shown as it runs; client work without any public repository is marked as such.</p></div>
       <div class="ledger">
 
         <article class="entry entry-card">
@@ -440,7 +440,7 @@
         </article>
 
       </div>
-      <p class="ledger-foot">More on GitHub, including learning repositories: <a href="https://github.com/khairulharu?tab=repositories" target="_blank" rel="noopener">golang-redis-api-example, golang-rabbitmq, and simplebank</a>.</p>
+      <p class="ledger-foot">More on GitHub: stockflow-test, mock-shipping-provider, and learning repositories. <a href="https://github.com/khairulharu?tab=repositories" target="_blank" rel="noopener">Browse all repositories</a>.</p>
     </div>
   </section>
 
@@ -513,17 +513,17 @@
       <h2 id="stack-heading">Stack</h2>
       <div class="section-intro"><p>What I have used in the work above, and in current learning repositories. Nothing here is a claim about a tool I have not touched.</p></div>
       <dl class="stack-grid">
-        <div class="stack-row"><dt>Languages</dt><dd>Golang, JavaScript, Dart</dd></div>
-        <div class="stack-row"><dt>Frameworks</dt><dd>Svelte, React, Next.js, Fiber, Flutter</dd></div>
-        <div class="stack-row"><dt>Databases</dt><dd>PostgreSQL, MySQL, Tarantool, ClickHouse, Redis</dd></div>
-        <div class="stack-row"><dt>Tools</dt><dd>Git, Docker, RabbitMQ, VS Code, Windsurf</dd></div>
+        <div class="stack-row"><dt>Languages</dt><dd>Go, TypeScript, JavaScript, Dart</dd></div>
+        <div class="stack-row"><dt>Frameworks</dt><dd>Next.js, React, Inertia, Svelte, Fiber, Flutter</dd></div>
+        <div class="stack-row"><dt>Databases</dt><dd>PostgreSQL, Redis, Supabase, Prisma, MySQL, Tarantool, ClickHouse</dd></div>
+        <div class="stack-row"><dt>Tools</dt><dd>Git, Docker, Bun, RabbitMQ, VS Code</dd></div>
       </dl>
     </div>
   </section>
 
   <section id="contact" class="band contact" aria-labelledby="contact-heading">
     <div class="wrap">
-      <h2 id="contact-heading">Hiring for a backend Go role? Start with the repos, then write to me.</h2>
+      <h2 id="contact-heading">Building a product end to end, or hiring full-stack? Start with the work, then write to me.</h2>
       <ul class="contact-list">
         <li><span>Email</span><span><a href="mailto:khairulaswad719@gmail.com">khairulaswad719@gmail.com</a> <button class="copy-btn" type="button" data-email="khairulaswad719@gmail.com">Copy email</button></span></li>
         <li><span>GitHub</span><a href="https://github.com/khairulharu" target="_blank" rel="noopener">github.com/khairulharu</a></li>
